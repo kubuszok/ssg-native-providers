@@ -27,13 +27,12 @@ jobs:
           submodules: false
           fetch-depth: 0
 
-      - uses: coursier/cache-action@v9
       - name: Import GPG key for signing the release
         uses: crazy-max/ghaction-import-gpg@v7
         with:
           gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
           passphrase: ${{ secrets.GPG_PASSPHRASE }}
-      - uses: coursier/setup-action@v3.1.1
+      - uses: kubuszok/github-actions/setup-scala@main
         with:
           jvm: ${{ env.JVM_VERSION }}
           apps: sbt
